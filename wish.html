@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+        
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #ffb8b8;
+            --accent: #ff9e9e;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffecec 100%);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .heart {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .photo-frame {
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.2);
+        }
+        
+        .photo-frame:hover {
+            transform: translateY(-10px) rotate(3deg);
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.3);
+        }
+        
+        .title {
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .music-note {
+            animation: musicNote 1.5s linear infinite;
+        }
+        
+        @keyframes musicNote {
+            0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-50px) rotate(30deg); }
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart-particle {
+            position: absolute;
+            opacity: 0;
+            animation: falling linear infinite;
+        }
+        
+        @keyframes falling {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .clock {
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+        }
+        
+        .gallery-item {
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+        
+        .message-box {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,236,236,0.9) 100%);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem !important;
+            }
+            .message-text {
+                font-size: 1rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="relative overflow-x-hidden">
+    <!-- Floating hearts background -->
+    <div class="floating-hearts" id="hearts-container"></div>
+    
+    <!-- Music player (hidden by default) -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header with music control -->
+        <header class="flex justify-between items-center mb-8">
+            <div class="clock text-2xl font-bold text-pink-600" id="clock">
+                Loading...
+            </div>
+            <button id="musicToggle" class="bg-pink-100 hover:bg-pink-200 text-pink-600 p-3 rounded-full shadow-md transition-all duration-300">
+                <i class="fas fa-music text-xl"></i>
+                <span class="music-note absolute -top-1 -right-1 text-xs">♪</span>
+                <span class="music-note absolute -top-2 right-2 text-xs" style="animation-delay: 0.5s;">♪</span>
+            </button>
+        </header>
+        
+        <!-- Main content -->
+        <main class="text-center">
+            <!-- Animated title -->
+            <div class="mb-12">
+                <h1 class="title text-5xl md:text-6xl font-bold text-pink-600 mb-4 pulse">
+                    For Someone Special <i class="fas fa-heart text-red-500 heart"></i>
+                </h1>
+                <p class="text-lg text-pink-500">Every moment with you is a treasure</p>
+            </div>
+            
+            <!-- Photo album gallery -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-pink-600 mb-8">Our Beautiful Moments</h2>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <!-- Photo frames with hover effects -->
+                    <div class="gallery-item photo-frame rounded-lg overflow-hidden bg-white p-2">
+                        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="Romantic moment" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <div class="gallery-item photo-frame rounded-lg overflow-hidden bg-white p-2">
+                        <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="Together" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <div class="gallery-item photo-frame rounded-lg overflow-hidden bg-white p-2">
+                        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="Smiling together" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <div class="gallery-item photo-frame rounded-lg overflow-hidden bg-white p-2">
+                        <img src="https://images.unsplash.com/photo-1530785602389-07594beb8b73?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="Beach sunset" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <div class="gallery-item photo-frame rounded-lg overflow-hidden bg-white p-2">
+                        <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="Laughing together" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <div class="gallery-item photo-frame rounded-lg overflow-hidden bg-white p-2">
+                        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="Coffee date" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <div class="gallery-item photo-frame rounded-lg overflow-hidden bg-white p-2">
+                        <img src="https://images.unsplash.com/photo-1496345875659-11f7dd282d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="Walking together" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <div class="gallery-item photo-frame rounded-lg overflow-hidden bg-white p-2">
+                        <img src="https://images.unsplash.com/photo-1492562080023-ab3db95a6e69?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="City lights" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Heartfelt message -->
+            <div class="message-box max-w-3xl mx-auto p-8 rounded-xl mb-16 relative overflow-hidden">
+                <div class="absolute -top-10 -left-10 w-32 h-32 bg-pink-200 rounded-full opacity-20"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-pink-300 rounded-full opacity-20"></div>
+                
+                <h2 class="text-3xl font-bold text-pink-600 mb-6">My Dearest,</h2>
+                <div class="message-text text-lg text-gray-700 leading-relaxed text-left space-y-4">
+                    <p>Every time I see your smile, my world lights up in ways I never thought possible. You've brought so much joy and meaning into my life, and for that, I'll be forever grateful.</p>
+                    
+                    <p>This collection of moments is just a small glimpse of the beautiful journey we're on together. Each photograph holds memories that I cherish deeply, and I look forward to creating countless more with you.</p>
+                    
+                    <p>No matter where life takes us, know that you'll always have my heart. You're my favorite hello and my hardest goodbye. Thank you for being you.</p>
+                    
+                    <p class="text-right font-bold text-pink-600">With all my love,<br>Always</p>
+                </div>
+            </div>
+            
+            <!-- Interactive love meter -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-pink-600 mb-6">How Much Do I Love You?</h2>
+                <div class="max-w-md mx-auto bg-white rounded-xl shadow-md overflow-hidden p-6">
+                    <div class="relative h-8 bg-gray-200 rounded-full mb-4 overflow-hidden">
+                        <div id="loveMeter" class="absolute top-0 left-0 h-full bg-gradient-to-r from-pink-400 to-red-500 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                    </div>
+                    <button id="measureLove" class="btn-primary text-white font-bold py-3 px-8 rounded-full">
+                        Measure My Love <i class="fas fa-heart ml-2"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Countdown to special date -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-pink-600 mb-6">Counting the Days</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
+                    <div class="bg-white p-4 rounded-xl shadow-md">
+                        <div class="text-4xl font-bold text-pink-600" id="countdown-days">00</div>
+                        <div class="text-gray-500">Days</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md">
+                        <div class="text-4xl font-bold text-pink-600" id="countdown-hours">00</div>
+                        <div class="text-gray-500">Hours</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md">
+                        <div class="text-4xl font-bold text-pink-600" id="countdown-minutes">00</div>
+                        <div class="text-gray-500">Minutes</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md">
+                        <div class="text-4xl font-bold text-pink-600" id="countdown-seconds">00</div>
+                        <div class="text-gray-500">Seconds</div>
+                    </div>
+                </div>
+                <p class="mt-4 text-pink-500">Until our next special moment together</p>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="text-center py-8 text-pink-500">
+            <p>Made with <i class="fas fa-heart text-red-500"></i> for someone incredibly special</p>
+            <p class="text-sm mt-2">© <span id="currentYear"></span> - All my love</p>
+        </footer>
+    </div>
+
+    <script>
+        // Update clock
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit',
+                hour12: true 
+            });
+            document.getElementById('clock').textContent = timeString;
+        }
+        
+        setInterval(updateClock, 1000);
+        updateClock();
+        
+        // Music toggle
+        const musicToggle = document.getElementById('musicToggle');
+        const bgMusic = document.getElementById('bgMusic');
+        let musicPlaying = false;
+        
+        musicToggle.addEventListener('click', () => {
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicToggle.innerHTML = '<i class="fas fa-music text-xl"></i>' + 
+                                        '<span class="music-note absolute -top-1 -right-1 text-xs">♪</span>' + 
+                                        '<span class="music-note absolute -top-2 right-2 text-xs" style="animation-delay: 0.5s;">♪</span>';
+                musicToggle.classList.remove('bg-pink-200');
+                musicToggle.classList.add('bg-pink-100');
+            } else {
+                bgMusic.play();
+                musicToggle.innerHTML = '<i class="fas fa-pause text-xl"></i>';
+                musicToggle.classList.remove('bg-pink-100');
+                musicToggle.classList.add('bg-pink-200');
+            }
+            musicPlaying = !musicPlaying;
+        });
+        
+        // Create floating hearts
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const colors = ['#ff6b6b', '#ff9e9e', '#ffb8b8', '#ffd3d3'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle text-2xl';
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                container.appendChild(heart);
+            }
+        }
+        
+        createHearts();
+        
+        // Love meter animation
+        document.getElementById('measureLove').addEventListener('click', function() {
+            const loveMeter = document.getElementById('loveMeter');
+            loveMeter.style.width = '100%';
+            
+            setTimeout(() => {
+                this.innerHTML = 'Infinite! <i class="fas fa-infinity ml-2"></i>';
+                this.classList.add('bg-gradient-to-r', 'from-purple-500', 'to-pink-500');
+            }, 1000);
+        });
+        
+        // Countdown to a future date (1 month from now)
+        function updateCountdown() {
+            const now = new Date();
+            const futureDate = new Date();
+            futureDate.setMonth(now.getMonth() + 1); // 1 month from now
+            
+            const diff = futureDate - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdown-days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('countdown-hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('countdown-minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('countdown-seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Add click effect to photos
+        const photos = document.querySelectorAll('.gallery-item');
+        photos.forEach(photo => {
+            photo.addEventListener('click', function() {
+                this.classList.add('animate-ping');
+                setTimeout(() => {
+                    this.classList.remove('animate-ping');
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
